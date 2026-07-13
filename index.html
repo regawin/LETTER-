@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Kaju ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#ffd8e8,#ffc3d7,#ffeef4);
+overflow-x:hidden;
+color:#5c2d3c;
+}
+
+/* Floating Background */
+
+.floating{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+top:0;
+left:0;
+pointer-events:none;
+z-index:-1;
+}
+
+.item{
+position:absolute;
+animation:float 12s linear infinite;
+opacity:.8;
+transition:transform .2s;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(110vh) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:70px;
+color:#d81b60;
+text-shadow:3px 3px 10px white;
+animation:fade 2s;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Scroll */
+
+.scroll{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.arrow{
+font-size:42px;
+animation:bounce 1.4s infinite;
+margin-bottom:20px;
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(12px);
+}
+
+}
+
+/* Envelope */
+
+.envelope{
+width:240px;
+height:160px;
+position:relative;
+cursor:pointer;
+perspective:1000px;
+}
+
+.back{
+width:100%;
+height:100%;
+background:#ff8fb6;
+border-radius:10px;
+position:absolute;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:82px;
+background:#ffb7cf;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:.8s;
+z-index:5;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.heart{
+position:absolute;
+left:50%;
+top:58%;
+transform:translate(-50%,-50%);
+font-size:42px;
+z-index:3;
+}
+
+/* Letter */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.5);
+padding:20px;
+z-index:1000;
+}
+
+.letter{
+background:white;
+width:95%;
+max-width:850px;
+max-height:90vh;
+overflow:auto;
+padding:45px;
+border-radius:20px;
+box-shadow:0 30px 70px rgba(0,0,0,.3);
+animation:pop .6s;
+}
+
+@keyframes pop{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+.letter h2{
+font-family:'Great Vibes';
+font-size:60px;
+color:#d81b60;
+text-align:center;
+margin-bottom:30px;
+}
+
+.letter p{
+font-size:18px;
+line-height:1.9;
+margin-bottom:18px;
+}
+
+.close{
+margin-top:30px;
+padding:12px 30px;
+background:#ff5c95;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:17px;
+}
+
+.close:hover{
+background:#e91e63;
+}
+
+/* Ending */
+
+#ending{
+opacity:0;
+transition:2s;
+font-size:34px;
+font-family:'Great Vibes';
+color:#d81b60;
+text-align:center;
+margin-top:50px;
+}
+
+/* Heart Burst */
+
+.burst{
+position:fixed;
+bottom:-20px;
+font-size:28px;
+animation:burst 3s linear forwards;
+pointer-events:none;
+z-index:2000;
+}
+
+@keyframes burst{
+
+0%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+100%{
+opacity:0;
+transform:translateY(-350px) rotate(360deg) scale(.2);
+}
+
+}
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:42px;
+}
+
+.letter{
+padding:25px;
+}
+
+.letter h2{
+font-size:45px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating" id="floating"></div>
+
+<section class="hero">
+<h1>YOU THOUGHT I FORGOT...<br>BUT I DIDN'T ❤️</h1>
+</section>
+
+<section class="scroll">
+
+<div class="arrow">⬇</div>
+
+<h2 style="margin-bottom:25px;">Click the Letter 💌</h2>
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+
+<div class="back">
+<div class="heart">💖</div>
+</div>
+
+<div class="flap"></div>
+
+</div>
+
+</section>
+
+<div class="overlay" id="overlay">
+
+<div class="letter" id="letter">
+
+<h2>Hey Kaju ❤️</h2>
+
+<p>It's been a while since I actually sat down and wrote you a proper letter. I know we talk every day, but sometimes texts don't really say everything that's in my heart. So I just wanted to write this because there are a few things I want you to know, things I probably don't say enough.</p>
+
+<p>First of all, I love you. I know I don't always express it in the best way, and sometimes it probably feels like I don't care as much as I should. But trust me, that's never been the case. If anything, I've only fallen more in love with you over these last four years.</p>
+
+<p>We've had our fair share of fights, misunderstandings, stupid arguments, and days where both of us were just frustrated. You have your flaws, I have mine. Sometimes you annoy me, sometimes I annoy you way more than I should. But if there's one thing I've realized, it's that none of those things have ever made me love you any less. Every time we get through something together, it just reminds me that what we have is worth fighting for. We aren't perfect, but I honestly wouldn't want this journey with anyone else.</p>
+
+<p>I also know there have been times when it didn't feel like you were my priority. Maybe because I got busy, maybe because I didn't communicate properly, or maybe because I simply messed up. And for that, I'm genuinely sorry. Kasam se, Kaju, I never wanted you to feel like you weren't important to me. You have always been my first priority, even if my actions haven't always shown it. I know intentions don't matter if they don't reflect in actions, and that's something I'm trying to work on every single day. I know I won't become perfect overnight, but I promise I'll keep trying because you deserve that.</p>
+
+<p>You're honestly my favorite person. You're the one I want to tell everything to, whether it's something exciting or something completely random. Somehow, every little thing reminds me of you. Even on days when we're irritated with each other, you're still the person I want to talk to before I sleep.</p>
+
+<p>And after four years... it's honestly crazy how I still get the same feeling. I still love hearing your laugh. I still love your high-pitched si awaaz. I still love how excited you get over the smallest things, how you overthink everything, how stubborn you can be, and even how cute you look when you're angry. I love the little habits you probably don't even realize you have. I love the way you care about people. I love how comfortable I feel around you. I genuinely love every version of you because, at the end of the day, you're still my Kaju.</p>
+
+<p>Thank you for staying with me through everything. I know loving me isn't always easy, and I know I make mistakes. But thank you for choosing me even on the days when I probably didn't deserve it. I don't think I say this enough, but I never take your love for granted.</p>
+
+<p>I don't know what life has planned for us, but I do know one thing—when I think about my future, you're always in it. Whether it's celebrating the biggest moments or just sitting together doing absolutely nothing, I can't picture it without you. You're the person I want beside me through all of it.</p>
+
+<p>Just remember one thing, Kaju. No matter how busy life gets, how much we argue, or how many times I act like an idiot, Cheeku is always going to love you. I'll keep trying to be better, keep learning from my mistakes, and keep choosing you every single day.</p>
+
+<p>I love you. More than you'll probably ever realize.</p>
+
+<p style="font-family:'Great Vibes';font-size:42px;text-align:right;color:#d81b60;">
+Forever yours,<br>
+Cheeku ❤️
+</p>
+
+<div id="ending">
+Happy 4 Years, Kaju ❤️<br>
+Here's to forever. 🌹
+</div>
+
+<center>
+<button class="close" onclick="closeLetter()">Close</button>
+</center>
+
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+
+document.getElementById("envelope").classList.add("open");
+
+setTimeout(function(){
+document.getElementById("overlay").style.display="flex";
+},700);
+
+}
+
+function closeLetter(){
+
+document.getElementById("overlay").style.display="none";
+
+}
+
+const floating=document.getElementById("floating");
+
+const emojis=["❤️","💕","💖","🌹","🌸"];
+
+for(let i=0;i<60;i++){
+
+const item=document.createElement("div");
+
+item.className="item";
+
+item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+item.style.left=Math.random()*100+"vw";
+item.style.fontSize=(18+Math.random()*18)+"px";
+item.style.animationDuration=(8+Math.random()*10)+"s";
+item.style.animationDelay=Math.random()*8+"s";
+
+floating.appendChild(item);
+
+}
+
+document.addEventListener("mousemove",function(e){
+
+document.querySelectorAll(".item").forEach(function(item,index){
+
+let speed=(index%6+1)/40;
+
+item.style.transform=`translate(${(e.clientX-window.innerWidth/2)*speed}px,${(e.clientY-window.innerHeight/2)*speed}px)`;
+
+});
+
+});
+
+function heartBurst(){
+
+for(let i=0;i<90;i++){
+
+let heart=document.createElement("div");
+
+heart.className="burst";
+
+heart.innerHTML=Math.random()>.5?"❤️":"🌹";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDelay=Math.random()+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},3500);
+
+}
+
+}
+
+const letter=document.getElementById("letter");
+
+letter.addEventListener("scroll",function(){
+
+if(letter.scrollTop+letter.clientHeight>=letter.scrollHeight-20){
+
+document.getElementById("ending").style.opacity="1";
+
+if(!window.done){
+
+window.done=true;
+
+heartBurst();
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
